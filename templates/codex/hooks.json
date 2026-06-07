@@ -1,0 +1,28 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -X utf8 .codex/hooks/memosx_memory.py UserPromptSubmit",
+            "timeout": 30,
+            "statusMessage": "Searching MemOS memory"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -X utf8 .codex/hooks/memosx_memory.py Stop",
+            "timeout": 30,
+            "statusMessage": "Saving MemOS memory"
+          }
+        ]
+      }
+    ]
+  }
+}
