@@ -72,7 +72,20 @@ test("codex hook injects memosx search results and persists the turn", () => {
       cwd: repoRoot,
       session_id: "session-1",
       turn_id: "turn-1",
-      last_assistant_message: "assistant answer",
+      messages: [
+        { role: "system", content: "system instructions" },
+        { role: "user", content: "first user prompt" },
+        { role: "assistant", content: "first assistant answer" },
+        { role: "tool", content: "tool result" },
+        { role: "user", content: [{ type: "text", text: "second user prompt" }] },
+        {
+          role: "assistant",
+          content: [
+            { type: "reasoning", text: "hidden chain of thought" },
+            { type: "text", text: "second assistant answer" },
+          ],
+        },
+      ],
     },
     env,
   );
@@ -90,7 +103,9 @@ test("codex hook injects memosx search results and persists the turn", () => {
 
   const messages = JSON.parse(calls[1][calls[1].indexOf("--messages") + 1]);
   assert.deepEqual(messages, [
-    { role: "user", content: "find prior memory" },
-    { role: "assistant", content: "assistant answer" },
+    { role: "user", content: "first user prompt" },
+    { role: "assistant", content: "first assistant answer" },
+    { role: "user", content: "second user prompt" },
+    { role: "assistant", content: "second assistant answer" },
   ]);
 });

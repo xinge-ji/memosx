@@ -9,10 +9,10 @@ Reference: https://memos-docs.openmem.net/cn/api_docs/start/overview
 
 ## Install
 
-Install the global command directly from GitHub:
+Install the global command directly from GitHub over HTTPS:
 
 ```bash
-npm install -g github:xinge-ji/memosx
+npm install -g https://github.com/xinge-ji/memosx/archive/refs/heads/main.tar.gz
 ```
 
 For local development:
